@@ -1,86 +1,123 @@
-# Playwright E2E QA Automation Framework
+# Playwright E2E & API Testing Framework
 
-A maintainable end-to-end test automation framework built using **Playwright, TypeScript, and Page Object Model (POM)** to validate critical user workflows in a web application.
-
-The project focuses on reliable UI automation, reusable test components, structured test data, and automated execution.
-
-## Project Overview
-
-This framework currently automates the login functionality of [SauceDemo](https://www.saucedemo.com/), covering both positive and negative authentication scenarios.
-
-The objective is to build a scalable QA automation framework that can be extended to cover application workflows, API validation, regression testing, and continuous integration.
+A practical QA automation framework built using Playwright and TypeScript. This project covers end-to-end UI testing and REST API testing, with an emphasis on test case design, positive and negative scenarios, reusable Page Object Models, and response validation.
 
 ## Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| Playwright | End-to-end browser automation |
-| TypeScript | Type-safe test development |
-| Node.js | Runtime environment |
-| Page Object Model | Reusable page-level interactions |
-| Git & GitHub | Version control and project hosting |
+- **Language:** TypeScript
+- **Automation Framework:** Playwright
+- **Test Runner:** Playwright Test
+- **UI Application:** [SauceDemo](https://www.saucedemo.com/)
+- **API Application:** [Restful Booker](https://restful-booker.herokuapp.com/)
+- **Version Control:** Git and GitHub
 
 ## Project Structure
 
 ```text
 playwright-e2e-qa-framework/
 │
+├── api-tests/
+│   └── booking-api.spec.ts
+│
 ├── pages/
-│   └── LoginPage.ts
+│   ├── LoginPage.ts
+│   ├── InventoryPage.ts
+│   ├── CartPage.ts
+│   └── CheckoutPage.ts
 │
 ├── tests/
-│   └── login.spec.ts
+│   ├── login.spec.ts
+│   ├── inventory.spec.ts
+│   ├── cart.spec.ts
+│   └── checkout.spec.ts
 │
 ├── test-data/
 │   └── users.ts
 │
-├── .github/
-│   └── workflows/
-│
-├── .gitignore
-├── package.json
-├── package-lock.json
 ├── playwright.config.ts
 ├── tsconfig.json
+├── package.json
 └── README.md
 ```
 
-## Test Coverage
+## UI Automation Test Cases
 
-### Login Module
+Application: SauceDemo
 
-| Test ID | Scenario | Expected Result |
+### 1. Login Module
+
+| Test ID | Test Scenario |
+|---|---|
+| TC01 | Verify successful login with valid credentials |
+| TC02 | Verify login behaviour with invalid credentials |
+| TC03 | Verify login behaviour for a locked-out user |
+| TC04 | Verify login validation and error message handling |
+
+### 2. Inventory Module
+
+| Test ID | Test Scenario |
+|---|---|
+| TC05 | Verify inventory page title and product visibility |
+| TC06 | Verify the total number of products displayed |
+| TC07 | Verify adding a product to the cart |
+| TC08 | Verify removing a product from the cart |
+| TC09 | Verify sorting products by price from low to high |
+| TC10 | Verify sorting products by price from high to low |
+
+### 3. Cart Module
+
+| Test ID | Test Scenario |
+|---|---|
+| TC11 | Verify navigation to the shopping cart |
+| TC12 | Verify selected product details in the cart |
+| TC13 | Verify continue shopping navigation |
+| TC14 | Verify removing a product from the cart page |
+| TC15 | Verify navigation from cart to checkout |
+
+### 4. Checkout Module
+
+| Test ID | Test Scenario |
+|---|---|
+| TC16 | Verify checkout with valid customer information |
+| TC17 | Verify validation when first name is empty |
+| TC18 | Verify validation when last name is empty |
+| TC19 | Verify validation when postal code is empty |
+| TC20 | Verify order summary details |
+| TC21 | Verify successful order completion |
+
+**Total UI test cases: 21**
+
+## API Automation Test Cases
+
+API: Restful Booker
+
+| Test ID | Test Scenario | HTTP Method |
 |---|---|---|
-| TC01 | Login with valid credentials | User successfully navigates to the inventory page |
-| TC02 | Login with invalid credentials | Appropriate authentication error is displayed |
-| TC03 | Login with locked user credentials | Access is denied with an error message |
-| TC04 | Login with empty credentials | Username validation message is displayed |
+| API01 | Retrieve all bookings and validate response | GET |
+| API02 | Retrieve a booking by ID and validate response fields | GET |
+| API03 | Create a new booking and validate returned booking details | POST |
+| API04 | Retrieve a booking using an invalid ID and verify 404 response | GET |
 
-**Current execution result:** 4/4 tests passed in headed Chromium execution.
+**Total API test cases: 4**
+
+## Total Test Coverage
+
+| Testing Type | Test Cases |
+|---|---:|
+| UI Automation | 21 |
+| API Automation | 4 |
+| **Total** | **25** |
 
 ## Framework Design
 
-### 1. Page Object Model (POM)
-Page-specific locators and interactions are maintained separately from test specifications to improve maintainability and reusability.
+- **Page Object Model:** Separates page locators and interactions from test specifications.
+- **Reusable Test Data:** Keeps test credentials in a separate data file.
+- **API Testing:** Uses Playwright's built-in API request fixture.
+- **Assertions:** Validates UI behaviour, response status codes, response structure, and returned data.
+- **HTML Reporting:** Generates reports for test execution.
+- **Failure Evidence:** Configured to capture screenshots and traces when tests fail.
 
-### 2. Data-Driven Testing
-Test credentials are maintained in a dedicated test-data file rather than being duplicated across test cases.
-
-### 3. Automated Assertions
-Playwright assertions validate page navigation, visibility of elements, and application error messages.
-
-### 4. Failure Diagnostics
-The framework is configured to capture screenshots and execution traces on test failures, with HTML reporting enabled.
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js
-- npm
-- Git
-
-### Installation
+## Installation
 
 Clone the repository:
 
@@ -95,27 +132,39 @@ Install dependencies:
 npm install
 ```
 
-Install Playwright Chromium:
+Install Chromium:
 
 ```bash
 npx playwright install chromium
 ```
 
-### Execute Tests
+## Running Tests
 
 Run all tests:
 
 ```bash
-npm test
+npx playwright test
+```
+
+Run UI tests:
+
+```bash
+npx playwright test tests/
+```
+
+Run API tests:
+
+```bash
+npx playwright test api-tests/ --workers=1
 ```
 
 Run tests in headed mode:
 
 ```bash
-npm run test:headed
+npx playwright test --headed
 ```
 
-Run tests using a single worker:
+Run tests with one worker:
 
 ```bash
 npx playwright test --workers=1
@@ -127,42 +176,35 @@ Run TypeScript type checking:
 npm run typecheck
 ```
 
-### View HTML Report
+View the HTML report:
 
 ```bash
-npm run report
+npx playwright show-report
 ```
 
-## Future Enhancements
+## Skills Practised
 
-- [ ] Inventory module UI automation
-- [ ] Add-to-cart and remove-from-cart validation
-- [ ] Cart and checkout workflow testing
-- [ ] Product sorting and filtering validation
-- [ ] API testing using Playwright APIRequestContext
-- [ ] Reusable fixtures and test setup
-- [ ] Cross-browser execution
-- [ ] GitHub Actions CI/CD integration
-- [ ] Expanded regression test suite
+- Manual test case design and automation
+- End-to-end UI testing
+- REST API testing
+- Positive and negative test scenarios
+- Page Object Model architecture
+- TypeScript
+- Assertions and response validation
+- Test execution and debugging
+- Git and GitHub version control
 
-## Testing Philosophy
+## Future Improvements
 
-The framework is being developed with an emphasis on:
-
-- Validating actual application behavior rather than relying on mocked success responses.
-- Using maintainable locators and reusable page objects.
-- Covering positive, negative, and boundary scenarios.
-- Keeping test data separate from automation logic.
-- Producing clear execution reports and failure evidence.
+- API PATCH and DELETE testing
+- API authentication and reusable fixtures
+- Environment-based configuration
+- GitHub Actions CI/CD integration
+- Cross-browser testing
+- Additional boundary and negative test scenarios
 
 ## Author
 
 **Mythrayee**
 
-Computer Science and Engineering | QA Automation & Software Testing
-
 GitHub: [Mythrayee12](https://github.com/Mythrayee12)
-
----
-
-*This is an evolving QA automation project. Test coverage and framework capabilities will be expanded incrementally.*
