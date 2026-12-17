@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
-  testDir: './tests',
+  testDir: './',testMatch: ['tests/**/*.spec.ts', 'api-tests/**/*.spec.ts'],
   fullyParallel: true,
   reporter: [
     ['list'],
